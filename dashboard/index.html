@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credsolve Collections Executive Dashboard | Forensics & Capital Allocation</title>
+    <meta name="description" content="Executive decision dashboard for Credsolve collections analytics, disproving naive +11% recovery claim and modeling Rs. 10 Cr investment scenarios.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js & Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-icon"><i data-lucide="shield-alert"></i></div>
+            <div class="logo-text">
+                <h1>Credsolve Analytics</h1>
+                <span class="badge audit-badge">Golden Dataset Verified</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="toggle-container">
+                <span class="toggle-label">Data Mode:</span>
+                <button id="btn-mode-golden" class="mode-btn active" onclick="setMode('golden')">Golden (Clean)</button>
+                <button id="btn-mode-naive" class="mode-btn naive" onclick="setMode('naive')">Naive (Raw)</button>
+            </div>
+            <div class="user-profile">
+                <span class="user-role">CEO Decision Room</span>
+                <span class="live-pulse"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="dashboard-container">
+        
+        <!-- Alert Banner -->
+        <div class="alert-banner warning-banner" id="alert-banner">
+            <div class="alert-icon"><i data-lucide="alert-triangle"></i></div>
+            <div class="alert-content">
+                <h3>Forensic Audit Finding: Naive +11% Improvement Claim Disproved</h3>
+                <p>The raw dataset contained <strong>Rs. 76.7 Cr (+66.8%)</strong> in duplicate payment retries, failed transactions, and status overwrites. True collections recovery experienced an <strong>18.6% decline</strong> from Jan to Jul 2026.</p>
+            </div>
+        </div>
+
+        <!-- 60-Second CEO Metric Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card glass-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">True Total Recovery</span>
+                    <i data-lucide="indian-rupee" class="kpi-icon icon-green"></i>
+                </div>
+                <div class="kpi-value" id="kpi-recovery">₹114.97 Cr</div>
+                <div class="kpi-subtext text-danger" id="kpi-recovery-sub">
+                    <i data-lucide="trending-down"></i> -18.6% vs Jan baseline (Raw was ₹191.7 Cr)
+                </div>
+            </div>
+
+            <div class="kpi-card glass-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Payment Overstatement</span>
+                    <i data-lucide="file-warning" class="kpi-icon icon-orange"></i>
+                </div>
+                <div class="kpi-value" id="kpi-overstatement">+66.76%</div>
+                <div class="kpi-subtext" id="kpi-overstatement-sub">
+                    Rs. 76.7 Cr filtered (Duplicate / Failed retries)
+                </div>
+            </div>
+
+            <div class="kpi-card glass-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Verified PTP Kept Rate</span>
+                    <i data-lucide="check-circle-2" class="kpi-icon icon-blue"></i>
+                </div>
+                <div class="kpi-value" id="kpi-ptp">1.51%</div>
+                <div class="kpi-subtext text-warning" id="kpi-ptp-sub">
+                    273 payments vs 4,489 naive status claims
+                </div>
+            </div>
+
+            <div class="kpi-card glass-card highlight-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Top Investment ROI</span>
+                    <i data-lucide="sparkles" class="kpi-icon icon-purple"></i>
+                </div>
+                <div class="kpi-value">5.2x ROI</div>
+                <div class="kpi-subtext text-success">
+                    AI Voice Automation (+₹52 Cr Recovery, 2.3 mo Payback)
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Chart Section: Naive vs Golden Trend -->
+        <section class="grid-2-col">
+            <div class="chart-card glass-card">
+                <div class="card-header">
+                    <h2><i data-lucide="line-chart"></i> Monthly Collections Recovery Trend (Jan - Aug 2026)</h2>
+                    <span class="card-subtitle">Comparing Raw Naive Reports vs Golden Cleaned Dataset (Rs. Cr)</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Investment Scenario Simulator -->
+            <div class="simulator-card glass-card">
+                <div class="card-header">
+                    <h2><i data-lucide="sliders"></i> ₹10 Cr Capital Allocation Simulator</h2>
+                    <span class="card-subtitle">Select Investment Strategy to Project ROI & Financial Gain</span>
+                </div>
+
+                <div class="simulator-controls">
+                    <label for="scenario-select" class="input-label">Select Allocation Strategy:</label>
+                    <select id="scenario-select" class="custom-select" onchange="updateScenario()">
+                        <option value="3">AI Voice Automation (Recommended) - 5.2x ROI</option>
+                        <option value="4">Better Borrower Targeting (ML Routing) - 4.8x ROI</option>
+                        <option value="5">WhatsApp & Digital Engagement - 4.1x ROI</option>
+                        <option value="1">Telephony Infrastructure Upgrade - 2.8x ROI</option>
+                        <option value="6">Field Operations Expansion - 2.2x ROI</option>
+                        <option value="2">More Collection Agents - 1.9x ROI</option>
+                    </select>
+                </div>
+
+                <div class="scenario-results-box" id="scenario-results">
+                    <!-- Dynamic ROI Card -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Channel Economics & Data Audit Waterfall -->
+        <section class="grid-2-col">
+            <!-- Channel Unit Economics -->
+            <div class="chart-card glass-card">
+                <div class="card-header">
+                    <h2><i data-lucide="pie-chart"></i> Channel Unit Economics & Recovery Attribution</h2>
+                    <span class="card-subtitle">Attributed Payment Volume & Cost Efficiency by Channel</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="channelChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Data Quality Audit Waterfall -->
+            <div class="table-card glass-card">
+                <div class="card-header">
+                    <h2><i data-lucide="layers"></i> Data Quality Audit Waterfall</h2>
+                    <span class="card-subtitle">Raw Records -> Filtered Errors -> Golden Dataset</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline Stage</th>
+                                <th>Records</th>
+                                <th>Monetary Vol</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Raw Ingested Payments</strong></td>
+                                <td>25,500</td>
+                                <td>Rs. 191.73 Cr</td>
+                                <td><span class="badge badge-gray">Raw</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Rejected Non-SUCCESS</strong></td>
+                                <td>-7,620</td>
+                                <td>-Rs. 57.58 Cr</td>
+                                <td><span class="badge badge-red">Failed Filter</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Rejected Duplicate Payment IDs</strong></td>
+                                <td>-346</td>
+                                <td>-Rs. 2.59 Cr</td>
+                                <td><span class="badge badge-red">Duplicate ID</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Rejected Duplicate References</strong></td>
+                                <td>-2,186</td>
+                                <td>-Rs. 16.59 Cr</td>
+                                <td><span class="badge badge-red">Retry Dup</span></td>
+                            </tr>
+                            <tr class="golden-row">
+                                <td><strong>5. Golden Analytical Dataset</strong></td>
+                                <td><strong>15,348</strong></td>
+                                <td><strong>Rs. 114.97 Cr</strong></td>
+                                <td><span class="badge badge-green">Golden Verified</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Credsolve Collections Executive Suite | Powered by Analytics Engineering Team | Seed = 42 Audit Compliant</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

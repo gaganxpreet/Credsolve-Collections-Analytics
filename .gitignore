@@ -1,0 +1,51 @@
+# ============================================================
+#  Credsolve Collections Analytics – .gitignore
+# ============================================================
+
+# ── Large Raw Dataset (too big for GitHub) ──────────────────
+collections_30k_dataset (1)/
+
+# ── Golden Dataset (large CSVs & SQLite DB) ─────────────────
+golden_dataset/*.csv
+golden_dataset/*.db
+
+# ── Assignment Internal Docs (not for public repo) ──────────
+assignment_execution_docs/
+
+# ── Scratch / One-off Analysis Scripts ──────────────────────
+scratch_*.py
+
+# ── Python Artifacts ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Jupyter Notebook Checkpoints ────────────────────────────
+.ipynb_checkpoints/
+
+# ── Virtual Environments ─────────────────────────────────────
+venv/
+env/
+.venv/
+.env
+
+# ── OS Artifacts ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor Artifacts ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs & Temp Files ────────────────────────────────────────
+*.log
+*.tmp
